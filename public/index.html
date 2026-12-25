@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090b">
+  <meta name="description" content="VIDORA — تنزيل الفيديوهات العامة المتاحة من إنستغرام.">
+  <title>VIDORA — Instagram Video Downloader</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="VIDORA home"><span class="brand-mark">V</span> VIDORA</a>
+      <div class="top-actions">
+        <button id="langBtn" class="ghost small" type="button">English</button>
+        <button id="themeBtn" class="icon-btn" type="button" aria-label="Toggle theme">☼</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span><span data-i18n="eyebrow">سريع، بسيط، وبدون تعقيد</span></div>
+      <h1 data-i18n="headline">حمّل فيديوهاتك<br><span>بسهولة.</span></h1>
+      <p class="subtitle" data-i18n="subhead">الصق رابط منشور أو Reel عام من إنستغرام، واختر الجودة المناسبة.</p>
+
+      <form id="downloadForm" class="download-card">
+        <label class="field-label" for="videoUrl" data-i18n="urlLabel">رابط إنستغرام</label>
+        <div class="url-row">
+          <span class="link-icon">↗</span>
+          <input id="videoUrl" type="url" inputmode="url" placeholder="https://www.instagram.com/reel/..." autocomplete="url" required>
+          <button id="pasteBtn" class="paste-btn" type="button" data-i18n="paste">لصق</button>
+        </div>
+        <div class="quality-head">
+          <span class="field-label" data-i18n="qualityLabel">اختر الجودة</span>
+          <span class="hint" data-i18n="qualityHint">بحسب توفر الفيديو الأصلي</span>
+        </div>
+        <div class="qualities" role="group" aria-label="Video quality">
+          <button class="quality selected" type="button" data-quality="480"><b>480p</b><small data-i18n="free">مجاني</small></button>
+          <button class="quality" type="button" data-quality="360"><b>360p</b><small data-i18n="free">مجاني</small></button>
+          <button class="quality premium" type="button" data-quality="720"><b>720p</b><small>▶ <span data-i18n="ad">إعلان</span></small></button>
+          <button class="quality premium" type="button" data-quality="1080"><b>1080p</b><small>▶ <span data-i18n="ad">إعلان</span></small></button>
+        </div>
+        <button id="submitBtn" class="primary" type="submit"><span data-i18n="download">استخراج الفيديو</span><span aria-hidden="true">←</span></button>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <a id="resultLink" class="result-link" hidden target="_blank" rel="noopener noreferrer" data-i18n="downloadReady">فتح رابط التحميل</a>
+      </form>
+
+      <div class="trust-row">
+        <span>✦ <span data-i18n="publicOnly">للروابط العامة فقط</span></span>
+        <span>⌁ <span data-i18n="noLogin">لا نطلب كلمة مرورك</span></span>
+        <span>◈ <span data-i18n="mobile">متوافق مع الهاتف</span></span>
+      </div>
+    </section>
+
+    <section class="how">
+      <h2 data-i18n="howTitle">ثلاث خطوات فقط</h2>
+      <div class="steps">
+        <article><span>01</span><h3 data-i18n="step1Title">انسخ الرابط</h3><p data-i18n="step1Text">انسخ رابط Reel أو منشور عام من إنستغرام.</p></article>
+        <article><span>02</span><h3 data-i18n="step2Title">اختر الجودة</h3><p data-i18n="step2Text">اختر الجودة المتاحة. جودة HD تتطلب إعلاناً مكافأً بعد تفعيله.</p></article>
+        <article><span>03</span><h3 data-i18n="step3Title">حمّل الفيديو</h3><p data-i18n="step3Text">افتح رابط التنزيل واحفظ الفيديو على جهازك.</p></article>
+      </div>
+    </section>
+
+    <footer>
+      <span>© <span id="year"></span> VIDORA</span>
+      <span data-i18n="footerNote">استخدم الخدمة للمحتوى الذي تملك حق تنزيله أو إذناً بتنزيله.</span>
+    </footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
