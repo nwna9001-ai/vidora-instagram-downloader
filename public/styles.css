@@ -5,24 +5,48 @@ button,input{font:inherit}.shell{max-width:980px;margin:auto;padding:28px 24px 2
 [dir=ltr] .download-card{text-align:left}[dir=ltr] .quality-head{direction:ltr}
 @media(max-width:600px){.shell{padding:18px 15px}.hero{margin-top:65px}h1{letter-spacing:-2px}.download-card{padding:16px}.qualities{gap:6px}.quality{padding:11px 4px}.trust-row{gap:10px}.steps{grid-template-columns:1fr}.how{margin:75px auto 50px}footer{flex-direction:column;text-align:center}}
 
-/* VIDORA_ACCENT_STYLES */
+
+/* VIDORA FINAL THEME */
+:root {
+  --accent: #D4AF37;
+  --accent-soft: rgba(212,175,55,.14);
+}
+
 #accentSelect {
-  background: #171717;
-  color: white;
-  border: 1px solid var(--accent, #d4af37);
+  background: var(--panel, #171717);
+  color: var(--text, #fff);
+  border: 1px solid var(--line, #333);
   border-radius: 9px;
-  padding: 8px;
-  margin: 0 5px;
+  padding: 7px;
   font-size: 12px;
-  cursor: pointer;
-  max-width: 100px;
+  max-width: 125px;
 }
-#accentSelect option { background: #171717; color: white; }
-button[type="submit"],
-.primary-btn, .btn-primary, .download-btn {
-  background-color: var(--accent, #d4af37) !important;
-  border-color: var(--accent, #d4af37) !important;
+
+#accentSelect:focus-visible {
+  outline: 2px solid var(--accent);
 }
-button:focus-visible, input:focus-visible {
-  outline: 2px solid var(--accent, #d4af37) !important;
+
+.quality-option.active,
+.quality-btn.active,
+.quality-card.active,
+.quality-option[aria-pressed="true"] {
+  border-color: var(--accent) !important;
+}
+
+.premium, .lock, .accent {
+  color: var(--accent) !important;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline-color: var(--accent);
+}
+
+/* Keep the original dark theme appearance */
+body:not(.light) {
+  background-color: #090909;
 }

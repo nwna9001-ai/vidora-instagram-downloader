@@ -77,21 +77,32 @@ $("#downloadForm").addEventListener("submit",async event=>{
 });
 setLang("ar");
 
-// VIDORA_ACCENT_SCRIPT
+
+// VIDORA FINAL ACCENT CONTROLLER
 (() => {
-  const selector = document.querySelector("#accentSelect");
+  const selector = document.getElementById("accentSelect");
   if (!selector) return;
 
-  const applyColor = (color) => {
-    document.documentElement.style.setProperty("--accent", color);
-    selector.value = color;
-  };
+  const allowed = [
+    "#D4AF37", "#3B82F6", "#A855F7",
+    "#22C55E", "#EF4444"
+  ];
 
-  const saved = localStorage.getItem("vidora-accent") || "#d4af37";
-  applyColor(saved);
+  function applyAccent(color) {
+    if (!allowed.includes(color)) color = "#D4AF37";
+    document.documentElement.style.setProperty("--accent", color);
+    document.documentElement.style.setProperty(
+      "--accent-soft",
+      color + "24"
+    );
+    selector.value = color;
+  }
+
+  const saved = localStorage.getItem("vidora-accent");
+  applyAccent(saved || "#D4AF37");
 
   selector.addEventListener("change", () => {
-    applyColor(selector.value);
+    applyAccent(selector.value);
     localStorage.setItem("vidora-accent", selector.value);
   });
 })();
