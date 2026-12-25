@@ -20,11 +20,11 @@ function send(res, status, data, type = "application/json; charset=utf-8") {
 function parseInstagramUrl(raw) {
   let u;
   try { u = new URL(raw); } catch { throw new Error("Please enter a valid Instagram URL."); }
-  const host = u.hostname.toLowerCase().replace(/^www\\./, "");
+  const host = u.hostname.toLowerCase().replace(/^www\./, "");
   if (!["instagram.com", "m.instagram.com"].includes(host)) {
     throw new Error("Only public Instagram links are supported.");
   }
-  if (!/^\\/(reel|reels|p|tv)\\/[A-Za-z0-9_-]+\\/?$/.test(u.pathname)) {
+  if (!/^\/(reel|reels|p|tv)\/[A-Za-z0-9_-]+\/?$/.test(u.pathname)) {
     throw new Error("Use a public post, Reel, or video URL.");
   }
   return u.toString();
