@@ -76,3 +76,22 @@ $("#downloadForm").addEventListener("submit",async event=>{
   finally{button.disabled=false}
 });
 setLang("ar");
+
+// VIDORA_ACCENT_SCRIPT
+(() => {
+  const selector = document.querySelector("#accentSelect");
+  if (!selector) return;
+
+  const applyColor = (color) => {
+    document.documentElement.style.setProperty("--accent", color);
+    selector.value = color;
+  };
+
+  const saved = localStorage.getItem("vidora-accent") || "#d4af37";
+  applyColor(saved);
+
+  selector.addEventListener("change", () => {
+    applyColor(selector.value);
+    localStorage.setItem("vidora-accent", selector.value);
+  });
+})();
