@@ -106,3 +106,76 @@ setLang("ar");
     localStorage.setItem("vidora-accent", selector.value);
   });
 })();
+
+// VIDORA FULL BACKGROUND COLOR SYSTEM
+(() => {
+  const selector = document.getElementById("accentSelect");
+  const storageKey = "vidora-accent";
+
+  const palettes = {
+    "#D4AF37": {
+      dark: ["#09090b","#111114","#18181b","#29292f","#f4f4f5","#a1a1aa","#D4AF37","#09090b"],
+      light: ["#f4f4f5","#ffffff","#eeeeef","#dedee2","#18181b","#71717a","#D4AF37","#09090b"]
+    },
+    "#3B82F6": {
+      dark: ["#071426","#0c1e35","#102945","#244361","#f4f8ff","#a8bdd5","#3B82F6","#ffffff"],
+      light: ["#eaf2ff","#f8fbff","#dceaff","#bfd2ee","#17263d","#536782","#3B82F6","#ffffff"]
+    },
+    "#A855F7": {
+      dark: ["#180b25","#241033","#301443","#4b2862","#faf5ff","#c4a9d8","#A855F7","#ffffff"],
+      light: ["#f5eaff","#fffaff","#edddff","#ddc2f5","#301443","#765b8c","#A855F7","#ffffff"]
+    },
+    "#22C55E": {
+      dark: ["#071b12","#0d281a","#123724","#28553b","#f0fdf4","#a7cbb4","#22C55E","#071b12"],
+      light: ["#e8f8ed","#f8fff9","#d9f2e1","#bde2ca","#123724","#587764","#22C55E","#071b12"]
+    },
+    "#EF4444": {
+      dark: ["#200b0b","#301313","#421919","#622a2a","#fff5f5","#d4aaaa","#EF4444","#ffffff"],
+      light: ["#fff0f0","#fffafa","#ffe0e0","#f2c4c4","#421919","#866060","#EF4444","#ffffff"]
+    }
+  };
+
+  function applyPalette(color) {
+    color = String(color || "").toUpperCase();
+    if (!palettes[color]) color = "#D4AF37";
+
+    const light = document.body.classList.contains("light");
+    const values = palettes[color][light ? "light" : "dark"];
+
+    const names = [
+      "--bg", "--panel", "--panel2", "--line",
+      "--text", "--muted", "--accent", "--accentText"
+    ];
+
+    [document.documentElement, document.body].forEach(el => {
+      names.forEach((name, i) => {
+        el.style.setProperty(name, values[i]);
+      });
+
+      el.style.setProperty("--soft", values[1]);
+      el.style.setProperty("--accent-soft", values[6] + "24");
+    });
+
+    if (selector) selector.value = color;
+    localStorage.setItem(storageKey, color);
+  }
+
+  const saved = localStorage.getItem(storageKey) || "#D4AF37";
+  applyPalette(saved);
+
+  if (selector) {
+    selector.addEventListener("change", () => {
+      applyPalette(selector.value);
+    });
+  }
+
+  // Reapply colors whenever dark/light mode changes
+  new MutationObserver(() => {
+    applyPalette(localStorage.getItem(storageKey) || "#D4AF37");
+  }).observe(document.body, {
+    attributes: true,
+    attributeFilter: ["class"]
+  });
+
+  console.log("VIDORA full background color system enabled");
+})();

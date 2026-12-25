@@ -50,3 +50,22 @@ input:focus-visible {
 body:not(.light) {
   background-color: #090909;
 }
+
+
+/* VIDORA FULL PALETTE BACKGROUND */
+html, body {
+  background-color: var(--bg) !important;
+  color: var(--text);
+}
+
+body {
+  transition: background-color .25s ease, color .25s ease;
+}
+
+.load-card, .download-card, .steps article,
+.quality-option, .field, input, select,
+.result-card, .trust-card {
+  transition: background-color .25s ease,
+              border-color .25s ease,
+              color .25s ease;
+}
